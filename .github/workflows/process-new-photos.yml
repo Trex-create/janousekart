@@ -1,0 +1,49 @@
+name: Process new photos
+on:
+  push:
+    paths:
+      - 'images/new/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: process-new-photos
+  cancel-in-progress: false
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resize photos
+        run: |
+          pip install pillow
+          python - <<'PY'
+          import os, re, unicodedata
+          from PIL import Image, ImageOps
+          src = 'images/new'
+          for f in sorted(os.listdir(src)):
+              if not f.lower().endswith(('.jpg', '.jpeg', '.png')):
+                  continue
+              base = os.path.splitext(f)[0]
+              a = unicodedata.normalize('NFKD', base).encode('ascii', 'ignore').decode().lower()
+              slug = re.sub('[^a-z0-9]+', '-', a).strip('-')
+              full, thumb = f'images/{slug}.jpg', f'images/{slug}-t.jpg'
+              if os.path.exists(full) and os.path.exists(thumb):
+                  continue
+              im = ImageOps.exif_transpose(Image.open(os.path.join(src, f))).convert('RGB')
+              big = im.copy(); big.thumbnail((1920, 1920), Image.LANCZOS)
+              big.save(full, 'JPEG', quality=85, optimize=True, progressive=True)
+              ImageOps.fit(im, (1200, 1200), Image.LANCZOS).save(thumb, 'JPEG', quality=82, optimize=True, progressive=True)
+              print('done', f, '->', slug)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git commit -m "Resize new photos" || echo "nothing to commit"
+          git pull --rebase
+          git push
