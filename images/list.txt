@@ -197,3 +197,4 @@ https://static.wixstatic.com/media/e169cb_88070631be244f85973a2ac6d3e0a413~mv2.j
 https://static.wixstatic.com/media/e169cb_12efb92207234d218b2ce83f01d51591~mv2.jpg/v1/fill/w_388,h_550,al_c,q_85,enc_auto/e169cb_12efb92207234d218b2ce83f01d51591~mv2.jpg cover-lide.jpg
 https://static.wixstatic.com/media/e169cb_32b80a85e2c54e3e957f76fdfe909a27~mv2.jpg/v1/fill/w_778,h_550,al_c,q_85,enc_auto/e169cb_32b80a85e2c54e3e957f76fdfe909a27~mv2.jpg cover-abstrakce.jpg
 https://static.wixstatic.com/media/e169cb_4277302ee9c54350905318d1a9167812~mv2.jpg/v1/fill/w_676,h_736,al_c,q_85,enc_auto/e169cb_4277302ee9c54350905318d1a9167812~mv2.jpg jan.jpg
+https://static.wixstatic.com/ufonts/461f83_4e2f7a660d3e45768c52ad51b8f45539/woff2/file.woff2 ../assets/artifakt-element-medium.woff2
