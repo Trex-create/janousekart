@@ -1,0 +1,31 @@
+name: Fetch photos from Wix
+on:
+  push:
+    paths:
+      - 'images/list.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos
+        run: |
+          mkdir -p images
+          fail=0
+          while read -r url name; do
+            [ -z "$url" ] && continue
+            if ! curl -sSfL --retry 3 -o "images/$name" "$url"; then echo "FAILED $name"; fail=1; fi
+          done < images/list.txt
+          ls images | wc -l
+          du -sh images
+          exit $fail
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git commit -m "Add photos from Wix" || echo "nothing to commit"
+          git push
