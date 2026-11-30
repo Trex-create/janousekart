@@ -26,6 +26,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
-          git add images
-          git commit -m "Add photos from Wix" || echo "nothing to commit"
+          git add images assets
+          git commit -m "Add photos and fonts from Wix" || echo "nothing to commit"
+          git pull --rebase
           git push
